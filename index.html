@@ -368,76 +368,49 @@ section.band:nth-of-type(even) { background: var(--surface); }
   .hero-side { padding: 0; }
 }
 
-/* ---------- Intro: boarding pass ---------- */
-/* The pass is printed paper, so it keeps the same colours in both themes. */
-.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; transition: opacity .45s ease;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0;
-  background:
-    radial-gradient(circle at 80% 15%, rgba(255,176,0,0.35), transparent 40%),
-    radial-gradient(circle at 10% 90%, rgba(242,84,91,0.30), transparent 45%),
-    linear-gradient(140deg, var(--deep), var(--ocean) 60%, var(--lagoon)); }
+/* ---------- Opening animation: "Departure" ---------- */
+/* A night-sky scene that keeps its own colours in both themes. */
+.intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #02070b; color: #e9fbff; font-family: var(--font-mono);
+  /* Failsafe: if scripts never run, the curtain still lifts. */
+  animation: introFailsafe .6s 11s forwards; }
+@keyframes introFailsafe { to { opacity: 0; visibility: hidden; } }
 .intro[hidden] { display: none; }
-.intro.out { opacity: 0; pointer-events: none; }
+.intro.out { opacity: 0; transform: scale(1.06); transition: opacity .7s ease, transform .7s ease; pointer-events: none; }
 body.intro-on { overflow: hidden; }
-.intro-skip { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(16px, env(safe-area-inset-right, 0px)); background: var(--glass); border: 1px solid var(--glass-line); color: #fff; border-radius: 999px; padding: 8px 18px; font-weight: 700; }
-.intro-hint { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.72); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
+#introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud span { position: absolute; font-size: 0.66rem; letter-spacing: 0.2em; color: rgba(233,251,255,0.66); text-transform: uppercase; }
+.hud-tl { top: calc(env(safe-area-inset-top, 0px) + 18px); left: max(18px, env(safe-area-inset-left, 0px)); color: #ffb000 !important; font-weight: 500; }
+.hud-tr { top: calc(env(safe-area-inset-top, 0px) + 18px); right: max(18px, env(safe-area-inset-right, 0px)); }
+.hud-bl { bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); left: max(18px, env(safe-area-inset-left, 0px)); white-space: pre; line-height: 1.7; color: rgba(130,240,226,0.75) !important; }
+.meter { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: translateX(-50%); text-align: center; }
+.meter b { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; color: #fff; font-variant-numeric: tabular-nums; }
+.meter i { font-style: normal; color: #ffb000; font-weight: 700; }
+.meter small { display: block; font-size: 0.58rem; letter-spacing: 0.26em; color: rgba(233,251,255,0.6); margin-top: 2px; }
+.intro .intro-skip { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); right: max(18px, env(safe-area-inset-right, 0px)); top: auto;
+  background: transparent; border: 1px solid rgba(255,255,255,0.32); color: #fff; border-radius: 999px; padding: 6px 14px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; }
+.intro .intro-skip:hover { border-color: #ffb000; color: #ffb000; }
 
-.pass { width: min(660px, 100%); display: grid; grid-template-columns: 1fr 160px; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.45)); }
-.pass-main, .pass-stub { color: #13262c; position: relative; }
-.pass-main { padding: 22px 26px 24px; border-radius: 18px 0 0 18px;
-  background: radial-gradient(circle at 100% 0, transparent 13px, #fffdf8 14px) top / 100% 51% no-repeat,
-              radial-gradient(circle at 100% 100%, transparent 13px, #fffdf8 14px) bottom / 100% 51% no-repeat; }
-.pass-stub { padding: 22px 16px 20px 20px; border-radius: 0 18px 18px 0; display: grid; gap: 10px; align-content: start;
-  background: radial-gradient(circle at 0 0, transparent 13px, #fff4d6 14px) top / 100% 51% no-repeat,
-              radial-gradient(circle at 0 100%, transparent 13px, #fff4d6 14px) bottom / 100% 51% no-repeat; }
-.pass-stub::before { content: ""; position: absolute; left: -1px; top: 18px; bottom: 18px; border-left: 2px dashed #c4d2d2; }
-.pass-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #e3ece9; }
-.pass-airline { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.02em; color: #0b7a84; }
-.pass-airline i { font-style: normal; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, #ffb000, #f2545b); color: #fff; font-size: 0.9rem; }
-.pass-kind { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: #6b7f84; }
-.route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin: 18px 0 16px; }
-.code { font-family: var(--font-display); font-weight: 800; font-size: 3.1rem; line-height: 0.95; letter-spacing: -0.02em; }
-.code small { display: block; font-family: var(--font-body); font-weight: 600; font-size: 0.78rem; letter-spacing: 0; color: #6b7f84; margin-top: 4px; }
-.code.to { text-align: right; color: #0b7a84; }
-.track { position: relative; height: 28px; }
-.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #b8c9c9; }
-.jet { position: absolute; top: 50%; left: 0; transform: translateY(-52%); font-size: 1.35rem; }
-.pass-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
-.pf small { display: block; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7f84; }
-.pf b { font-size: 1rem; }
-.pf b.hot { color: #f2545b; }
-.stamp { position: absolute; left: 50%; top: 82px; translate: -50% 0; white-space: nowrap; border: 4px solid #f2545b; color: #f2545b; border-radius: 10px; padding: 6px 14px; font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: 0.06em; opacity: 0; transform: rotate(-12deg); background: rgba(255,253,248,0.6); }
-.stub-row small { display: block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8a7a5e; }
-.stub-row b { font-family: var(--font-display); font-size: 1.15rem; }
-.barcode { height: 54px; margin-top: 4px; border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #13262c 0 2px, transparent 2px 4px, #13262c 4px 5px, transparent 5px 8px, #13262c 8px 11px, transparent 11px 13px); }
-
-/* Sequence: pass slides in, plane flies the route, stamp lands, pass tears, overlay fades. */
-.intro.play .pass { animation: passIn .7s cubic-bezier(.2,.8,.2,1) both; }
-.intro.play .jet { animation: jet 1s .55s cubic-bezier(.45,0,.3,1) both; }
-.intro.play .stamp { animation: stampDown .38s 1.55s cubic-bezier(.3,1.4,.5,1) both; }
-.intro.play .pass.thud { animation: thud .28s ease both; }
-.intro.play .pass.tear .pass-main { animation: tearMain .7s ease-in forwards; }
-.intro.play .pass.tear .pass-stub { animation: tearStub .7s ease-in forwards; }
-@keyframes passIn { from { opacity: 0; transform: translateY(46px) rotate(-6deg) scale(0.96); } to { opacity: 1; transform: none; } }
-@keyframes jet { from { left: 0; } to { left: calc(100% - 26px); } }
-@keyframes stampDown { 0% { opacity: 0; transform: scale(2.6) rotate(-20deg); } 70% { opacity: 1; transform: scale(0.92) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
-@keyframes thud { 0%, 100% { transform: none; } 30% { transform: translate(-3px, 2px) rotate(-0.6deg); } 60% { transform: translate(3px, -1px) rotate(0.5deg); } }
-@keyframes tearMain { to { transform: translate(-28px, 16px) rotate(-5deg); opacity: 0.0; } }
-@keyframes tearStub { 0% { transform: none; } 30% { transform: translate(10px, 0) rotate(4deg); } 100% { transform: translate(140px, 90px) rotate(24deg); opacity: 0; } }
+/* Split-flap departure board */
+.board { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.96); display: grid; gap: 10px; justify-items: center; opacity: 0; transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.board.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.board-label { font-size: 0.72rem; letter-spacing: 0.34em; color: #ffb000; display: inline-flex; align-items: center; gap: 8px; }
+.board-label::before, .board-label::after { content: ""; width: 28px; height: 1px; background: rgba(255,176,0,0.6); }
+.board-row { display: flex; gap: 4px; }
+.flap { width: clamp(18px, 4.6vw, 48px); height: clamp(28px, 6.8vw, 68px); border-radius: 5px; display: grid; place-items: center; position: relative;
+  background: linear-gradient(#16212a 49%, #0c1318 51%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), 0 10px 18px -10px rgba(0,0,0,0.9);
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(14px, 3.5vw, 40px); color: #ffd36b; }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.65); }
+.flap.space { background: transparent; box-shadow: none; }
+.flap.space::after { display: none; }
+.flap.settled { color: #ffd36b; text-shadow: 0 0 14px rgba(255,190,60,0.55); }
+.board-row.small .flap { width: clamp(11px, 2.7vw, 26px); height: clamp(19px, 4.2vw, 38px); font-size: clamp(10px, 2.2vw, 20px); color: #bff5ef; }
+.board-row.small .flap.settled { color: #bff5ef; text-shadow: 0 0 12px rgba(120,240,220,0.5); }
 .replay { background: none; border: 0; padding: 0; color: var(--sea); font-weight: 600; text-decoration: underline; }
 
 @media (max-width: 560px) {
-  .pass { grid-template-columns: 1fr 92px; }
-  .pass-main { padding: 16px 16px 18px; }
-  .pass-stub { padding: 16px 10px 14px 14px; }
-  .code { font-size: 2.2rem; }
-  .route { gap: 10px; }
-  .pass-fields { grid-template-columns: repeat(2, 1fr); }
-  .pass-kind { display: none; }
-  .stamp { top: 66px; font-size: 0.95rem; padding: 3px 8px; border-width: 3px; }
-  .stub-row b { font-size: 0.95rem; }
-  .barcode { height: 40px; }
+  .hud-tr { display: none; }
+  .hud-bl { font-size: 0.56rem !important; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
+  .meter b { font-size: 1.4rem; }
 }
 
 @keyframes pop { from { transform: scale(0.96); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
@@ -467,36 +440,20 @@ body.intro-on { overflow: hidden; }
 </style>
 </head>
 <body>
-<div class="intro" id="intro" hidden role="dialog" aria-label="Welcome animation">
-  <button type="button" class="intro-skip" id="introSkip">Skip ✕</button>
-  <div class="pass" id="pass" aria-hidden="true">
-    <div class="pass-main">
-      <div class="pass-head">
-        <span class="pass-airline"><i>✈</i>Enquiry Air</span>
-        <span class="pass-kind">BOARDING PASS</span>
-      </div>
-      <div class="route">
-        <div class="code">ENQ<small>Enquiry</small></div>
-        <div class="track"><span class="jet">✈️</span></div>
-        <div class="code to">BKG<small>Booking</small></div>
-      </div>
-      <div class="pass-fields">
-        <div class="pf"><small>Passenger</small><b>Shreeya</b></div>
-        <div class="pf"><small>Gate</small><b>Vagus</b></div>
-        <div class="pf"><small>Class</small><b class="hot">Hot lead 🔥</b></div>
-        <div class="pf"><small>Seat</small><b>1A</b></div>
-        <div class="pf"><small>Boarding</small><b>Now</b></div>
-        <div class="pf"><small>Reply</small><b>Ready</b></div>
-      </div>
-      <div class="stamp">APPROVED ✓</div>
-    </div>
-    <div class="pass-stub">
-      <div class="stub-row"><small>Flight</small><b>EA 26</b></div>
-      <div class="stub-row"><small>Seat</small><b>1A</b></div>
-      <div class="barcode"></div>
-    </div>
+<div class="intro" id="intro" role="dialog" aria-label="Opening animation">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="hud" aria-hidden="true">
+    <span class="hud-tl">Vagus · Enquiry Assistant</span>
+    <span class="hud-tr">Flight EA 26 · Gate V · BOM</span>
+    <span class="hud-bl" id="hudLog">Checking in…</span>
   </div>
-  <p class="intro-hint">Every enquiry, cleared for take-off</p>
+  <div class="board" id="board" aria-hidden="true">
+    <div class="board-label">Now boarding</div>
+    <div class="board-row" id="boardRow1"></div>
+    <div class="board-row small" id="boardRow2"></div>
+  </div>
+  <div class="meter" aria-hidden="true"><b id="introPct">0</b><i>%</i><small id="introStage">PREPARING DEPARTURE</small></div>
+  <button type="button" class="intro-skip" id="introSkip">SKIP ✕</button>
 </div>
 
 <nav class="nav" aria-label="Page sections">
@@ -1242,52 +1199,332 @@ body.intro-on { overflow: hidden; }
   $('compose').addEventListener('submit', run);
   route();
 
-  /* ---------------- Intro: boarding pass ---------------- */
+  /* ---------------- Opening animation: "Departure" ----------------
+     Airport-code rain → rain collapses into a dotted globe → flight routes from Mumbai
+     → split-flap departure board → warp jump and gold flash → the site.
+     Runs on every load. Time is driven by requestAnimationFrame, so the sequence
+     pauses (rather than skips) if the tab is in the background. */
   const intro = $('intro');
-  const pass = $('pass');
-  let introTimers = [];
-  function endIntro() {
+  const cv = $('introCanvas');
+  const ctx = cv.getContext('2d');
+  const pctEl = $('introPct'), stageEl = $('introStage'), logEl = $('hudLog'), boardEl = $('board');
+  const T = { rainEnd: 2700, conv0: 1500, conv1: 3000, arcs0: 2900, board0: 4250, warp0: 5650, flash: 6350, end: 6750 };
+  const RAD = Math.PI / 180;
+  const CODE_CHARS = 'BOMDXBDPSMLECDGZRHHKTCOKSXRGOIHKGSINLHRJFKNRTICNPNQDEL';
+  const HOME = { lat: 19.09, lon: 72.87 };
+  const ROUTES = [
+    { code: 'DXB', name: 'DUBAI', lat: 25.25, lon: 55.36, dy: -6 },
+    { code: 'MLE', name: 'MALDIVES', lat: 4.19, lon: 73.53, dy: 18 },
+    { code: 'HKT', name: 'PHUKET', lat: 8.11, lon: 98.31, dy: -6 },
+    { code: 'DPS', name: 'BALI', lat: -8.75, lon: 115.17, dy: 14 },
+    { code: 'CDG', name: 'PARIS', lat: 49.01, lon: 2.55, dy: -6 },
+  ];
+  const LOG = [
+    'BOM → DPS · FAMILY OF 4 · HOT 100',
+    'BOM → MLE · HONEYMOON · HOT 100',
+    'DEL → DXB · 6 FRIENDS · HOT 100',
+    'PNQ → COK · 2 ADULTS + 2 KIDS · HOT 100',
+    'BOM → CDG · BUDGET TIGHT · WARM 65',
+    'NEW ENQUIRY · DETAILS NEEDED · COLD 10',
+    'REPLY DRAFTED · WAITING FOR YOUR OK',
+  ];
+  const STAGES = [[0, 'SCANNING ENQUIRIES'], [1500, 'PLOTTING ROUTES'], [2900, 'SCORING LEADS'], [4250, 'DRAFTING REPLIES'], [5650, 'CLEARED FOR TAKE-OFF']];
+  const ROW1 = 'EVERY ENQUIRY', ROW2 = 'CLEARED FOR TAKE-OFF';
+  const FLAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+
+  let W = 0, H = 0, DPR = 1, fs = 18;
+  let cols = [], dots = [], stars = [];
+  let t = 0, last = 0, raf = 0, running = false;
+  let flaps = [], logShown = 0;
+  const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+  function setupSize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = intro.clientWidth; H = intro.clientHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    fs = W < 560 ? 14 : 18;
+    // Columns start spread over the screen so the rain is full from the first frame.
+    cols = Array.from({ length: Math.ceil(W / fs) }, (_, i) => ({ x: i * fs + fs / 2, y: -H * 0.4 + Math.random() * H * 1.1, speed: 0.3 + Math.random() * 0.45 }));
+    const N = W < 560 ? 420 : 780;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    dots = Array.from({ length: N }, (_, i) => {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i;
+      return { v: [Math.cos(th) * r, y, Math.sin(th) * r], sx: Math.random() * W, sy: Math.random() * H * 0.9, delay: Math.random() * 0.45 };
+    });
+    stars = Array.from({ length: W < 560 ? 160 : 280 }, () => ({ a: Math.random() * Math.PI * 2, d: 10 + Math.random() * Math.max(W, H) * 0.5, s: 0.4 + Math.random() * 1.2 }));
+  }
+
+  // Globe geometry: lat/lon to a unit vector, then spin and tilt toward the viewer.
+  function ll(lat, lon) { return [Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD)]; }
+  function globe() {
+    const R = Math.min(W, H) * (W < 560 ? 0.36 : 0.3);
+    return { R, cx: W / 2, cy: H / 2 - H * 0.03, spin: -HOME.lon * RAD + 0.12 - t * 0.00005, tilt: 0.32 };
+  }
+  function proj(v, g, scale) {
+    const ca = Math.cos(g.spin), sa = Math.sin(g.spin);
+    const x1 = v[0] * ca + v[2] * sa, z1 = -v[0] * sa + v[2] * ca;
+    const ct = Math.cos(g.tilt), st = Math.sin(g.tilt);
+    const y2 = v[1] * ct - z1 * st, z2 = v[1] * st + z1 * ct;
+    const R = g.R * (scale || 1);
+    return { x: g.cx + x1 * R, y: g.cy - y2 * R, z: z2 };
+  }
+  function slerp(a, b, s) {
+    const dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+    const om = Math.acos(dot), so = Math.sin(om) || 1;
+    const k1 = Math.sin((1 - s) * om) / so, k2 = Math.sin(s * om) / so;
+    return [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2];
+  }
+
+  function drawRain(alpha) {
+    ctx.font = '600 ' + fs + 'px "JetBrains Mono", Consolas, monospace';
+    ctx.textAlign = 'center';
+    for (const c of cols) {
+      c.y += c.speed * 16 * (fs / 18);
+      const row = Math.floor(c.y / fs) * fs;
+      const ch = CODE_CHARS[(Math.random() * CODE_CHARS.length) | 0];
+      ctx.fillStyle = 'rgba(255,236,170,' + (0.95 * alpha) + ')';
+      ctx.fillText(ch, c.x, row);
+      ctx.fillStyle = 'rgba(60,224,208,' + (0.55 * alpha) + ')';
+      ctx.fillText(CODE_CHARS[(Math.random() * CODE_CHARS.length) | 0], c.x, row - fs);
+      if (c.y > H + Math.random() * 400 && t < T.conv0) c.y = -Math.random() * 200;
+      if (Math.random() < 0.004 * alpha) { ctx.fillStyle = 'rgba(255,176,0,' + alpha + ')'; ctx.fillText('✈', c.x, row); }
+    }
+  }
+
+  function drawGlobe(conv, fade, scale) {
+    const g = globe();
+    // Atmosphere glow
+    if (conv > 0.3) {
+      const halo = ctx.createRadialGradient(g.cx, g.cy, g.R * 0.6 * scale, g.cx, g.cy, g.R * 1.45 * scale);
+      halo.addColorStop(0, 'rgba(18,163,154,' + 0.20 * conv * fade + ')');
+      halo.addColorStop(0.55, 'rgba(18,163,154,' + 0.07 * conv * fade + ')');
+      halo.addColorStop(1, 'rgba(18,163,154,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(g.cx, g.cy, g.R * 1.45 * scale, 0, Math.PI * 2); ctx.fill();
+    }
+    // Faint latitude and longitude lines once the globe has formed, for a 3D feel.
+    if (conv > 0.75) {
+      const wa = clamp01((conv - 0.75) / 0.25) * fade;
+      ctx.lineWidth = 1;
+      const line = (pts) => {
+        let prev = null;
+        for (const v of pts) {
+          const p = proj(v, g, scale);
+          if (prev && p.z > -0.05 && prev.z > -0.05) {
+            ctx.strokeStyle = 'rgba(120,240,226,' + (0.05 + 0.16 * ((p.z + 1) / 2)) * wa + ')';
+            ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+          }
+          prev = p;
+        }
+      };
+      for (let lat = -60; lat <= 60; lat += 30) line(Array.from({ length: 73 }, (_, i) => ll(lat, i * 5)));
+      for (let lon = 0; lon < 180; lon += 30) line(Array.from({ length: 73 }, (_, i) => ll(-90 + i * 2.5, lon)).concat(Array.from({ length: 73 }, (_, i) => ll(90 - i * 2.5, lon + 180))));
+    }
+    for (const d of dots) {
+      const p = proj(d.v, g, scale);
+      const k = ease(clamp01((conv - d.delay) / (1 - d.delay * 0.9)));
+      // Vortex: each particle spirals in around the centre, like matter falling into a black hole.
+      let x = p.x, y = p.y;
+      if (k < 1) {
+        const r0 = Math.hypot(d.sx - g.cx, d.sy - g.cy), a0 = Math.atan2(d.sy - g.cy, d.sx - g.cx);
+        const r1 = Math.hypot(p.x - g.cx, p.y - g.cy), a1 = Math.atan2(p.y - g.cy, p.x - g.cx);
+        const r = r0 + (r1 - r0) * k, a = a0 + (a1 - a0) * k + (1 - k) * (1 - k) * 4.2;
+        x = g.cx + Math.cos(a) * r; y = g.cy + Math.sin(a) * r;
+      }
+      const depth = (p.z + 1) / 2;
+      const a = (k < 1 ? 0.9 : 0.12 + depth * 0.85) * fade;
+      if (a <= 0.02) continue;
+      ctx.fillStyle = depth > 0.55 || k < 1 ? 'rgba(120,240,226,' + a + ')' : 'rgba(60,150,170,' + a + ')';
+      const r = (k < 1 ? 1.4 : 0.6 + depth * 1.3) * (scale > 1 ? scale * 0.8 : 1);
+      ctx.fillRect(x - r / 2, y - r / 2, r, r);
+    }
+    return g;
+  }
+
+  function drawArcs(g, fade, scale) {
+    const home = ll(HOME.lat, HOME.lon);
+    const hp = proj(home, g, scale);
+    if (t > T.arcs0 - 200) {
+      const pulse = 4 + Math.sin(t / 140) * 2;
+      ctx.fillStyle = 'rgba(255,90,95,' + fade + ')';
+      ctx.beginPath(); ctx.arc(hp.x, hp.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,90,95,' + 0.5 * fade + ')';
+      ctx.beginPath(); ctx.arc(hp.x, hp.y, pulse + 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,' + 0.85 * fade + ')';
+      ctx.font = '600 11px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+      ctx.fillText('BOM · MUMBAI', hp.x + 10, hp.y + 16);
+    }
+    ROUTES.forEach((r, i) => {
+      const start = T.arcs0 + i * 230, q = clamp01((t - start) / 900);
+      if (q <= 0) return;
+      const dest = ll(r.lat, r.lon);
+      const steps = 48, upto = Math.max(1, Math.floor(steps * ease(q)));
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = 'rgba(255,190,60,' + 0.9 * fade + ')';
+      ctx.shadowColor = 'rgba(255,170,40,0.9)'; ctx.shadowBlur = 10;
+      ctx.beginPath();
+      let head = hp;
+      for (let s = 0; s <= upto; s++) {
+        const f = s / steps, v = slerp(home, dest, f), lift = 1 + 0.42 * Math.sin(Math.PI * f);
+        const p = proj([v[0] * lift, v[1] * lift, v[2] * lift], g, scale);
+        if (s === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+        head = p;
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      if (q < 1) {
+        ctx.fillStyle = 'rgba(255,255,255,' + fade + ')';
+        ctx.beginPath(); ctx.arc(head.x, head.y, 2.6, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const dp = proj(dest, g, scale);
+        const la = clamp01((t - start - 900) / 300) * fade;
+        ctx.fillStyle = 'rgba(255,211,107,' + la + ')';
+        ctx.beginPath(); ctx.arc(dp.x, dp.y, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.textAlign = dp.x < hp.x ? 'right' : 'left';
+        ctx.fillText(r.code + ' · ' + r.name, dp.x + (dp.x < hp.x ? -8 : 8), dp.y + r.dy);
+      }
+    });
+  }
+
+  function drawWarp(w) {
+    const cx = W / 2, cy = H / 2;
+    ctx.lineCap = 'round';
+    for (const s of stars) {
+      const d0 = s.d * (1 + w * w * 6 * s.s), d1 = d0 * (1 + 0.12 + w * 0.9 * s.s);
+      const a = Math.min(1, w * 2.2);
+      ctx.strokeStyle = s.s > 1 ? 'rgba(255,214,120,' + a + ')' : 'rgba(210,250,255,' + a + ')';
+      ctx.lineWidth = 0.6 + s.s * w * 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(s.a) * d0, cy + Math.sin(s.a) * d0);
+      ctx.lineTo(cx + Math.cos(s.a) * d1, cy + Math.sin(s.a) * d1);
+      ctx.stroke();
+    }
+  }
+
+  function buildBoard() {
+    flaps = [];
+    [['boardRow1', ROW1], ['boardRow2', ROW2]].forEach(([id, text], rowIdx) => {
+      const row = $(id); row.innerHTML = '';
+      [...text].forEach((ch, i) => {
+        const el = document.createElement('span');
+        el.className = 'flap' + (ch === ' ' ? ' space' : '');
+        el.textContent = ch === ' ' ? '' : FLAP_CHARS[(Math.random() * FLAP_CHARS.length) | 0];
+        row.appendChild(el);
+        // Both rows have settled by about 4.95 s, leaving time to read them before the warp.
+        if (ch !== ' ') flaps.push({ el, ch, at: T.board0 + 100 + rowIdx * 160 + i * 26, done: false, next: 0 });
+      });
+    });
+  }
+  function updateBoard(settleAll) {
+    for (const f of flaps) {
+      if (f.done) continue;
+      if (settleAll || t >= f.at) { f.el.textContent = f.ch; f.el.classList.add('settled'); f.done = true; }
+      else if (t >= T.board0 && t >= f.next) { f.el.textContent = FLAP_CHARS[(Math.random() * FLAP_CHARS.length) | 0]; f.next = t + 55; }
+    }
+  }
+
+  function updateHud() {
+    const pct = Math.min(100, Math.round(ease(clamp01(t / T.warp0)) * 100));
+    pctEl.textContent = pct;
+    let stage = STAGES[0][1];
+    for (const [at, label] of STAGES) if (t >= at) stage = label;
+    if (stageEl.textContent !== stage) stageEl.textContent = stage;
+    const n = Math.min(LOG.length, Math.floor(t / 720) + 1);
+    if (n !== logShown) { logShown = n; logEl.textContent = LOG.slice(Math.max(0, n - 3), n).join('\n'); }
+  }
+
+  let loopId = 0, frozenAt = 0;
+  function frame(now, id) {
+    if (!running || id !== loopId) return; // only the newest loop draws
+    const dt = Math.max(0, Math.min(50, now - (last || now))); // time only moves forward
+    last = now; t += dt;
+
+    // Background: a soft trail so the rain leaves streaks.
+    ctx.fillStyle = t < T.conv1 ? 'rgba(2,7,11,0.20)' : 'rgba(2,7,11,0.55)';
+    ctx.fillRect(0, 0, W, H);
+
+    if (t < T.rainEnd) drawRain(1 - clamp01((t - T.conv0) / (T.rainEnd - T.conv0)));
+
+    const conv = clamp01((t - T.conv0) / (T.conv1 - T.conv0));
+    const w = clamp01((t - T.warp0) / (T.flash - T.warp0));
+    const scale = 1 + w * w * 3.2;
+    const dim = 1 - 0.65 * clamp01((t - T.board0) / 300); // globe steps back while the board is up
+    const fade = t < T.warp0 ? dim : 0.35 * (1 - w);
+    if (conv > 0) {
+      const g = drawGlobe(conv, fade, scale);
+      if (t > T.arcs0 - 200) drawArcs(g, fade, scale);
+    }
+    if (t >= T.board0 && !boardEl.classList.contains('show') && t < T.warp0 + 250) boardEl.classList.add('show');
+    if (t >= T.warp0 + 250) boardEl.classList.remove('show');
+    updateBoard(false);
+    if (w > 0) drawWarp(w);
+
+    // Gold flash into the site.
+    if (t > T.flash - 250) {
+      const fl = clamp01((t - (T.flash - 250)) / 400);
+      const grd = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.75);
+      grd.addColorStop(0, 'rgba(255,244,214,' + fl + ')');
+      grd.addColorStop(1, 'rgba(255,190,90,' + fl * 0.85 + ')');
+      ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+    }
+    updateHud();
+    if (frozenAt) return; // test mode: hold this frame
+    if (t >= T.end) { finishIntro(); return; }
+    raf = requestAnimationFrame((n) => frame(n, id));
+  }
+
+  function finishIntro() {
     if (intro.hidden) return;
-    introTimers.forEach(clearTimeout); introTimers = [];
+    running = false;
+    loopId++;
+    cancelAnimationFrame(raf);
     intro.classList.add('out');
     document.body.classList.remove('intro-on');
-    setTimeout(() => { intro.hidden = true; intro.classList.remove('out', 'play'); pass.classList.remove('thud', 'tear'); }, 460);
+    setTimeout(() => { intro.hidden = true; intro.classList.remove('out'); boardEl.classList.remove('show'); }, 720);
   }
-  function playIntro() {
-    if (reduce) return;
-    introTimers.forEach(clearTimeout); introTimers = [];
-    pass.classList.remove('thud', 'tear');
-    intro.classList.remove('out', 'play');
-    intro.hidden = false;
-    void intro.offsetWidth; // restart the CSS animations
-    intro.classList.add('play');
-    document.body.classList.add('intro-on');
-    // Each step waits for the previous animation to finish, so the sequence stays in order
-    // even on a slow device. A safety timer closes the intro if animations never run.
-    introTimers.push(setTimeout(endIntro, 7000));
-  }
-  intro.addEventListener('animationend', (e) => {
-    if (!intro.classList.contains('play')) return;
-    const name = e.animationName;
-    if (name === 'stampDown') {
-      pass.classList.add('thud');
-    } else if (name === 'thud') {
-      introTimers.push(setTimeout(() => pass.classList.add('tear'), 380));
-    } else if (name === 'tearStub') {
-      endIntro();
-    }
-  });
-  $('introSkip').addEventListener('click', endIntro);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') endIntro(); });
-  $('replayIntro').addEventListener('click', () => { window.scrollTo(0, 0); playIntro(); });
 
-  // Plays on the first visit only; if the browser blocks storage, it simply plays.
-  let seen = false;
-  try { seen = localStorage.getItem('vea-intro-seen') === '1'; } catch (e) { /* storage unavailable */ }
-  if (!seen) {
-    playIntro();
-    try { localStorage.setItem('vea-intro-seen', '1'); } catch (e) { /* storage unavailable */ }
+  function playIntro() {
+    cancelAnimationFrame(raf);
+    intro.hidden = false;
+    intro.classList.remove('out');
+    intro.style.animation = 'none'; // the scripted sequence takes over from the CSS failsafe
+    document.body.classList.add('intro-on');
+    setupSize();
+    ctx.fillStyle = '#02070b'; ctx.fillRect(0, 0, W, H);
+    t = 0; last = 0; logShown = 0;
+    buildBoard();
+    boardEl.classList.remove('show');
+    if (reduce) {
+      // Calm version: the settled board for a moment, then the site.
+      updateBoard(true); boardEl.classList.add('show');
+      pctEl.textContent = '100'; stageEl.textContent = 'CLEARED FOR TAKE-OFF'; logEl.textContent = LOG[0];
+      setTimeout(finishIntro, 1400);
+      return;
+    }
+    running = true;
+    const id = ++loopId;
+    // Test mode (?introAt=3300): step the timeline at 60 fps up to that moment and hold it.
+    let at = 0;
+    try { at = Number(new URLSearchParams(location.search).get('introAt')) || 0; } catch (e) { at = 0; }
+    if (at > 0) {
+      frozenAt = at;
+      let now = 0;
+      for (let i = 0; t < at && i < 2000; i++) { now += 16; frame(now, id); }
+      return;
+    }
+    raf = requestAnimationFrame((n) => frame(n, id));
   }
+
+  $('introSkip').addEventListener('click', finishIntro);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finishIntro(); });
+  $('replayIntro').addEventListener('click', () => { window.scrollTo(0, 0); playIntro(); });
+  window.addEventListener('resize', () => { if (running && !frozenAt) setupSize(); });
+
+  // Plays on every visit and every reload.
+  playIntro();
 })();
 </script>
 </body>
