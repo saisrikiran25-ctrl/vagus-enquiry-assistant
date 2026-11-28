@@ -1352,9 +1352,6 @@ body.intro-on { overflow: hidden; }
       ctx.beginPath(); ctx.arc(hp.x, hp.y, 3.2, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(255,90,95,' + 0.5 * fade + ')';
       ctx.beginPath(); ctx.arc(hp.x, hp.y, pulse + 4, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,' + 0.85 * fade + ')';
-      ctx.font = '600 11px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
-      ctx.fillText('BOM · MUMBAI', hp.x + 10, hp.y + 16);
     }
     ROUTES.forEach((r, i) => {
       const start = T.arcs0 + i * 230, q = clamp01((t - start) / 900);
@@ -1387,6 +1384,19 @@ body.intro-on { overflow: hidden; }
         ctx.fillText(r.code + ' · ' + r.name, dp.x + (dp.x < hp.x ? -8 : 8), dp.y + r.dy);
       }
     });
+    // Home label drawn last, up-right of the dot on a dark tag, so no flight line crosses it.
+    if (t > T.arcs0 - 200) {
+      const label = 'BOM · MUMBAI';
+      ctx.font = '600 11px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+      const lw = ctx.measureText(label).width, lx = hp.x + 14, ly = hp.y - 16;
+      ctx.fillStyle = 'rgba(2,10,14,' + 0.82 * fade + ')';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(lx - 6, ly - 12, lw + 12, 18, 5); else ctx.rect(lx - 6, ly - 12, lw + 12, 18);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,90,95,' + 0.45 * fade + ')'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,' + 0.92 * fade + ')';
+      ctx.fillText(label, lx, ly + 1);
+    }
   }
 
   function drawWarp(w) {
