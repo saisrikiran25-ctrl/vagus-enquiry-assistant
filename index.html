@@ -368,6 +368,78 @@ section.band:nth-of-type(even) { background: var(--surface); }
   .hero-side { padding: 0; }
 }
 
+/* ---------- Intro: boarding pass ---------- */
+/* The pass is printed paper, so it keeps the same colours in both themes. */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; transition: opacity .45s ease;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(255,176,0,0.35), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(242,84,91,0.30), transparent 45%),
+    linear-gradient(140deg, var(--deep), var(--ocean) 60%, var(--lagoon)); }
+.intro[hidden] { display: none; }
+.intro.out { opacity: 0; pointer-events: none; }
+body.intro-on { overflow: hidden; }
+.intro-skip { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(16px, env(safe-area-inset-right, 0px)); background: var(--glass); border: 1px solid var(--glass-line); color: #fff; border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+.intro-hint { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.72); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.pass { width: min(660px, 100%); display: grid; grid-template-columns: 1fr 160px; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.45)); }
+.pass-main, .pass-stub { color: #13262c; position: relative; }
+.pass-main { padding: 22px 26px 24px; border-radius: 18px 0 0 18px;
+  background: radial-gradient(circle at 100% 0, transparent 13px, #fffdf8 14px) top / 100% 51% no-repeat,
+              radial-gradient(circle at 100% 100%, transparent 13px, #fffdf8 14px) bottom / 100% 51% no-repeat; }
+.pass-stub { padding: 22px 16px 20px 20px; border-radius: 0 18px 18px 0; display: grid; gap: 10px; align-content: start;
+  background: radial-gradient(circle at 0 0, transparent 13px, #fff4d6 14px) top / 100% 51% no-repeat,
+              radial-gradient(circle at 0 100%, transparent 13px, #fff4d6 14px) bottom / 100% 51% no-repeat; }
+.pass-stub::before { content: ""; position: absolute; left: -1px; top: 18px; bottom: 18px; border-left: 2px dashed #c4d2d2; }
+.pass-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #e3ece9; }
+.pass-airline { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.02em; color: #0b7a84; }
+.pass-airline i { font-style: normal; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, #ffb000, #f2545b); color: #fff; font-size: 0.9rem; }
+.pass-kind { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: #6b7f84; }
+.route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin: 18px 0 16px; }
+.code { font-family: var(--font-display); font-weight: 800; font-size: 3.1rem; line-height: 0.95; letter-spacing: -0.02em; }
+.code small { display: block; font-family: var(--font-body); font-weight: 600; font-size: 0.78rem; letter-spacing: 0; color: #6b7f84; margin-top: 4px; }
+.code.to { text-align: right; color: #0b7a84; }
+.track { position: relative; height: 28px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #b8c9c9; }
+.jet { position: absolute; top: 50%; left: 0; transform: translateY(-52%); font-size: 1.35rem; }
+.pass-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+.pf small { display: block; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7f84; }
+.pf b { font-size: 1rem; }
+.pf b.hot { color: #f2545b; }
+.stamp { position: absolute; left: 50%; top: 82px; translate: -50% 0; white-space: nowrap; border: 4px solid #f2545b; color: #f2545b; border-radius: 10px; padding: 6px 14px; font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: 0.06em; opacity: 0; transform: rotate(-12deg); background: rgba(255,253,248,0.6); }
+.stub-row small { display: block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8a7a5e; }
+.stub-row b { font-family: var(--font-display); font-size: 1.15rem; }
+.barcode { height: 54px; margin-top: 4px; border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #13262c 0 2px, transparent 2px 4px, #13262c 4px 5px, transparent 5px 8px, #13262c 8px 11px, transparent 11px 13px); }
+
+/* Sequence: pass slides in, plane flies the route, stamp lands, pass tears, overlay fades. */
+.intro.play .pass { animation: passIn .7s cubic-bezier(.2,.8,.2,1) both; }
+.intro.play .jet { animation: jet 1s .55s cubic-bezier(.45,0,.3,1) both; }
+.intro.play .stamp { animation: stampDown .38s 1.55s cubic-bezier(.3,1.4,.5,1) both; }
+.intro.play .pass.thud { animation: thud .28s ease both; }
+.intro.play .pass.tear .pass-main { animation: tearMain .7s ease-in forwards; }
+.intro.play .pass.tear .pass-stub { animation: tearStub .7s ease-in forwards; }
+@keyframes passIn { from { opacity: 0; transform: translateY(46px) rotate(-6deg) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes jet { from { left: 0; } to { left: calc(100% - 26px); } }
+@keyframes stampDown { 0% { opacity: 0; transform: scale(2.6) rotate(-20deg); } 70% { opacity: 1; transform: scale(0.92) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+@keyframes thud { 0%, 100% { transform: none; } 30% { transform: translate(-3px, 2px) rotate(-0.6deg); } 60% { transform: translate(3px, -1px) rotate(0.5deg); } }
+@keyframes tearMain { to { transform: translate(-28px, 16px) rotate(-5deg); opacity: 0.0; } }
+@keyframes tearStub { 0% { transform: none; } 30% { transform: translate(10px, 0) rotate(4deg); } 100% { transform: translate(140px, 90px) rotate(24deg); opacity: 0; } }
+.replay { background: none; border: 0; padding: 0; color: var(--sea); font-weight: 600; text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .pass { grid-template-columns: 1fr 92px; }
+  .pass-main { padding: 16px 16px 18px; }
+  .pass-stub { padding: 16px 10px 14px 14px; }
+  .code { font-size: 2.2rem; }
+  .route { gap: 10px; }
+  .pass-fields { grid-template-columns: repeat(2, 1fr); }
+  .pass-kind { display: none; }
+  .stamp { top: 66px; font-size: 0.95rem; padding: 3px 8px; border-width: 3px; }
+  .stub-row b { font-size: 0.95rem; }
+  .barcode { height: 40px; }
+}
+
 @keyframes pop { from { transform: scale(0.96); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
 .pop { animation: pop .35s ease both; }
 @media (prefers-reduced-motion: reduce) {
@@ -395,6 +467,38 @@ section.band:nth-of-type(even) { background: var(--surface); }
 </style>
 </head>
 <body>
+<div class="intro" id="intro" hidden role="dialog" aria-label="Welcome animation">
+  <button type="button" class="intro-skip" id="introSkip">Skip ✕</button>
+  <div class="pass" id="pass" aria-hidden="true">
+    <div class="pass-main">
+      <div class="pass-head">
+        <span class="pass-airline"><i>✈</i>Enquiry Air</span>
+        <span class="pass-kind">BOARDING PASS</span>
+      </div>
+      <div class="route">
+        <div class="code">ENQ<small>Enquiry</small></div>
+        <div class="track"><span class="jet">✈️</span></div>
+        <div class="code to">BKG<small>Booking</small></div>
+      </div>
+      <div class="pass-fields">
+        <div class="pf"><small>Passenger</small><b>Shreeya</b></div>
+        <div class="pf"><small>Gate</small><b>Vagus</b></div>
+        <div class="pf"><small>Class</small><b class="hot">Hot lead 🔥</b></div>
+        <div class="pf"><small>Seat</small><b>1A</b></div>
+        <div class="pf"><small>Boarding</small><b>Now</b></div>
+        <div class="pf"><small>Reply</small><b>Ready</b></div>
+      </div>
+      <div class="stamp">APPROVED ✓</div>
+    </div>
+    <div class="pass-stub">
+      <div class="stub-row"><small>Flight</small><b>EA 26</b></div>
+      <div class="stub-row"><small>Seat</small><b>1A</b></div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <p class="intro-hint">Every enquiry, cleared for take-off</p>
+</div>
+
 <nav class="nav" aria-label="Page sections">
   <div class="wrap">
     <div class="brand">
@@ -577,7 +681,7 @@ section.band:nth-of-type(even) { background: var(--surface); }
   </section>
 
   <footer>
-    <div class="wrap">Prepared by Sai Srikiran J for Vagus Travel Advisors · <a href="https://saisrikiran25-ctrl.github.io/professional-portfolio/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/saisrikiran25-ctrl" target="_blank" rel="noopener">GitHub</a><br>Packages and prices in the prototype are samples for illustration only.</div>
+    <div class="wrap">Prepared by Sai Srikiran J for Vagus Travel Advisors · <a href="https://saisrikiran25-ctrl.github.io/professional-portfolio/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/saisrikiran25-ctrl" target="_blank" rel="noopener">GitHub</a> · <button type="button" class="replay" id="replayIntro">Replay intro ✈️</button><br>Packages and prices in the prototype are samples for illustration only.</div>
   </footer>
 </main>
 
@@ -1137,6 +1241,53 @@ section.band:nth-of-type(even) { background: var(--surface); }
   addBubble('sys', 'Sample loaded. Press Send enquiry.');
   $('compose').addEventListener('submit', run);
   route();
+
+  /* ---------------- Intro: boarding pass ---------------- */
+  const intro = $('intro');
+  const pass = $('pass');
+  let introTimers = [];
+  function endIntro() {
+    if (intro.hidden) return;
+    introTimers.forEach(clearTimeout); introTimers = [];
+    intro.classList.add('out');
+    document.body.classList.remove('intro-on');
+    setTimeout(() => { intro.hidden = true; intro.classList.remove('out', 'play'); pass.classList.remove('thud', 'tear'); }, 460);
+  }
+  function playIntro() {
+    if (reduce) return;
+    introTimers.forEach(clearTimeout); introTimers = [];
+    pass.classList.remove('thud', 'tear');
+    intro.classList.remove('out', 'play');
+    intro.hidden = false;
+    void intro.offsetWidth; // restart the CSS animations
+    intro.classList.add('play');
+    document.body.classList.add('intro-on');
+    // Each step waits for the previous animation to finish, so the sequence stays in order
+    // even on a slow device. A safety timer closes the intro if animations never run.
+    introTimers.push(setTimeout(endIntro, 7000));
+  }
+  intro.addEventListener('animationend', (e) => {
+    if (!intro.classList.contains('play')) return;
+    const name = e.animationName;
+    if (name === 'stampDown') {
+      pass.classList.add('thud');
+    } else if (name === 'thud') {
+      introTimers.push(setTimeout(() => pass.classList.add('tear'), 380));
+    } else if (name === 'tearStub') {
+      endIntro();
+    }
+  });
+  $('introSkip').addEventListener('click', endIntro);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') endIntro(); });
+  $('replayIntro').addEventListener('click', () => { window.scrollTo(0, 0); playIntro(); });
+
+  // Plays on the first visit only; if the browser blocks storage, it simply plays.
+  let seen = false;
+  try { seen = localStorage.getItem('vea-intro-seen') === '1'; } catch (e) { /* storage unavailable */ }
+  if (!seen) {
+    playIntro();
+    try { localStorage.setItem('vea-intro-seen', '1'); } catch (e) { /* storage unavailable */ }
+  }
 })();
 </script>
 </body>
